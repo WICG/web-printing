@@ -287,16 +287,25 @@ to obtain more, {{fetchAttributes()}} needs to be used.
   <div algorithm=submit-print-job>
     The {{submitPrintJob()}} method steps are:
     1. Let |promise| be [=a new promise=].
+    1. Let |printer| be [=this=].
+    1. Let |global| be |printer|'s [=relevant global object=].
     1. Run the following steps [=in parallel=]:
-        1. If there is any problem while communicating with the printer, [=reject=] |promise| with a new {{NetworkError}} {{DOMException}} and abort these steps.
+        1. If there is any problem while communicating with the printer, then:
+            1. [=Queue a global task=] on |global| using the [=web printing task source=] to [=reject=] |promise| with a new {{NetworkError}} {{DOMException}}.
+            1. Abort these steps.
         1. Use the algorithm from {{WebPrinter/fetchAttributes()}} to update [=WebPrinter/attributes=].
-        1. Let |printer| be an instance of {{WebPrinter}} the {{WebPrinter/submitPrintJob()}} is executed on.
         1. [=list/For each=] |template_attribute| of {{template_attributes}}:
-          1. If |template_attribute| does not contain supported values checked against a corresponding |printer|'s [=WebPrinter/attributes=] (e.g. {{WebPrintJobTemplateAttributes/mediaSource}} checked against {{WebPrinterAttributes/mediaSourceSupported}}), [=reject=] |promise| with a new {{DataError}} {{DOMException}} and abort these steps.
-        1. Let |pdf_data| hold a PDF document data. Transform {{document_data}} {{Blob}} to a PDF document and set as value of |pdf_data|. If {{document_data}} is malformed, i.e. not a valid PDF document, [=reject=] |promise| with a new {{DataError}} {{DOMException}} and abort these steps.
+            1. If |template_attribute| does not contain supported values checked against a corresponding |printer|'s [=WebPrinter/attributes=] (e.g. {{WebPrintJobTemplateAttributes/mediaSource}} checked against {{WebPrinterAttributes/mediaSourceSupported}}), then:
+                1. [=Queue a global task=] on |global| using the [=web printing task source=] to [=reject=] |promise| with a new {{DataError}} {{DOMException}}.
+                1. Abort these steps.
+        1. Let |pdf_data| hold a PDF document data. Transform {{document_data}} {{Blob}} to a PDF document and set as value of |pdf_data|. If {{document_data}} is malformed, i.e. not a valid PDF document, then:
+            1. [=Queue a global task=] on |global| using the [=web printing task source=] to [=reject=] |promise| with a new {{DataError}} {{DOMException}}.
+            1. Abort these steps.
         1. Send |pdf_data| alongside with {{WebPrintJobTemplateAttributes}} and submit as a print job to the printer.
-        1. Let |print_job| be an instance of a {{WebPrintJob}} interface. Associate |print_job| with the print job just submitted to the printer.
-      1. [=Resolve=] |promise| with |print_job|.
+        1. [=Queue a global task=] on |global| using the [=web printing task source=] to run these steps:
+            1. Let |print_job| be a new {{WebPrintJob}} object.
+            1. Associate |print_job| with the print job just submitted to the printer.
+            1. [=Resolve=] |promise| with |print_job|.
     1. Return |promise|.
   </div>
 
