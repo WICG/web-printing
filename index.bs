@@ -4,8 +4,8 @@ Shortname: web-printing-api
 Level: 1
 Status: w3c/UD
 Group: wicg
-Repository: bylicaatgoogle/web-printing-api
-URL: https://github.com/bylica-at-google/web-printing-api
+Repository: WICG/web-printing
+URL: https://wicg.github.io/web-printing/
 Editor: Dominik Bylica, Google, https://google.com, bylica@google.com
 Abstract: This document defines a new Web Printing API that allows the app developers to build wonderful printer-related features by giving them direct access to printers in [=isolated contexts=].
 Complain About: accidental-2119 yes, missing-example-ids yes
