@@ -140,7 +140,6 @@ Submitting a Print Job {#examples-submitting-print-job}
       const printJob = await printer.submitPrintJob("Sample Print Job",
         new Blob(...), {
           copies: 2,
-          media: 'iso_a4_210x297mm',
           multipleDocumentHandling: 'separate-documents-collated-copies',
           printerResolution: {
             crossFeedDirectionResolution: 300,
@@ -149,7 +148,6 @@ Submitting a Print Job {#examples-submitting-print-job}
           },
           sides: 'one-sided',
           printQuality: 'high',
-          pageRanges: [{from: 1, to: 5}, {from: 7, to: 10}],
         });
 
       const printJobComplete = new Promise((resolve, reject) => {
