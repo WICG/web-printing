@@ -6,7 +6,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD" rel="stylesheet">
   <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://wicg.github.io/web-printing/" rel="canonical">
-  <meta content="1ef35199ab2ff8370699d2cb0278a88f81e2ab50" name="revision">
+  <meta content="5e2c7c0dce5dd83c368317d84758310d18d5c923" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -910,7 +910,6 @@ failed, etc.</p>
   const printJob = await printer.submitPrintJob("Sample Print Job",
     new Blob(...), {
       copies: 2,
-      media: 'iso_a4_210x297mm',
       multipleDocumentHandling: 'separate-documents-collated-copies',
       printerResolution: {
         crossFeedDirectionResolution: 300,
@@ -919,7 +918,6 @@ failed, etc.</p>
       },
       sides: 'one-sided',
       printQuality: 'high',
-      pageRanges: [{from: 1, to: 5}, {from: 7, to: 10}],
     });
 
   const printJobComplete = new Promise((resolve, reject) => {
