@@ -332,10 +332,12 @@ passed as a part of the {{WebPrintJobTemplateAttributes}} when calling
 the {{submitPrintJob()}} method.
 </div>
 
-{{onjobstatechange}} is the [=event handler IDL attribute=]
-for the {{onjobstatechange}} event type.
-The [=user agent=] MUST fire a {{onjobstatechange}} event whenever
-the {{WebPrintJobState}} or {{jobPagesCompleted}} of the print job changes.
+{{WebPrintJob/onjobstatechange}} is the [=event handler IDL attribute=]
+for the <dfn event for="WebPrintJob">jobstatechange</dfn> event type.
+The [=user agent=] MUST [=fire an event=] named
+<a event for="WebPrintJob">jobstatechange</a> at the {{WebPrintJob}} whenever
+its {{WebPrintJobAttributes/jobState}} or
+{{WebPrintJobAttributes/jobPagesCompleted}} changes.
 
 
 Data model {#data-model}
