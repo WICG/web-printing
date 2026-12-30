@@ -76,7 +76,7 @@ Listing Printers & Basic Attributes {#examples-listing-printers-basic}
 ---
 
 <div class="example" id="examples-listing-printers-basic-example">
-  <pre highlight=js>
+  <xmp highlight=js>
     try {
       const printers = await printing.getPrinters();
       for (const printer of printers) {
@@ -87,14 +87,14 @@ Listing Printers & Basic Attributes {#examples-listing-printers-basic}
     } catch (err) {
       console.warn("Printing operation failed: " + err);
     }
-  </pre>
+  </xmp>
 </div>
 
 Listing Printers & Detailed Attributes {#examples-listing-printers-detailed}
 ---
 
 <div class="example" id="examples-listing-printers-detailed-example">
-  <pre highlight=js>
+  <xmp highlight=js>
     try {
       const printers = await printing.getPrinters();
       const promises = printers.map(printer => printer.fetchAttributes());
@@ -106,14 +106,14 @@ Listing Printers & Detailed Attributes {#examples-listing-printers-detailed}
     } catch (err) {
       console.warn("Printing operation failed: " + err);
     }
-  </pre>
+  </xmp>
 </div>
 
 Querying Printer State {#examples-querying-printer-state}
 ---
 
 <div class="example" id="examples-querying-printer-state-example">
-  <pre highlight=js>
+  <xmp highlight=js>
     try {
       const printers = await printing.getPrinters();
       const printer = printers.find(
@@ -124,14 +124,14 @@ Querying Printer State {#examples-querying-printer-state}
     } catch (err) {
       console.warn("Printing operation failed: " + err);
     }
-  </pre>
+  </xmp>
 </div>
 
 Submitting a Print Job {#examples-submitting-print-job}
 ---
 
 <div class="example" id="examples-submitting-print-job-example">
-  <pre highlight=js>
+  <xmp highlight=js>
     try {
       const printers = await printing.getPrinters();
       const printer = printers.find(
@@ -170,14 +170,14 @@ Submitting a Print Job {#examples-submitting-print-job}
     } catch (err) {
       console.warn("Printing operation failed: " + err);
     }
-  </pre>
+  </xmp>
 </div>
 
 Canceling a Print Job {#examples-canceling-print-job}
 ---
 
 <div class="example" id="examples-cancelling-print-job-example">
-  <pre highlight=js>
+  <xmp highlight=js>
     try {
       const printers = await printing.getPrinters();
       const printer = printers.find(
@@ -191,7 +191,7 @@ Canceling a Print Job {#examples-canceling-print-job}
     } catch (err) {
       console.warn("Printing operation failed: " + err);
     }
-  </pre>
+  </xmp>
 </div>
 
 
@@ -588,7 +588,7 @@ a web application to gain access to a {{WebPrinter}} object without
 [=User consent=] MUST be obtained for a specific [=origin=].
 The request for consent MUST be triggered by a call to the
 {{WebPrintingManager/getPrinters()}} method. The user agent MUST display
-a permission promptthat clearly indicates which origin is requesting access
+a permission prompt that clearly indicates which origin is requesting access
 and provides the user with enough information to make an informed decision.
 
 User agents SHOULD provide options for both transient
